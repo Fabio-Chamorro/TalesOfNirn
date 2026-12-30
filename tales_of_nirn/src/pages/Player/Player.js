@@ -100,15 +100,22 @@ export function Player({ editable = false }) {
                         </div>
                     </Box>
                 )}
-                <Box title="Passive Perception" className="compact-box"><input data-api-field="passivePerception" /></Box>
-                <Box title="Proficiency Bonus" className="compact-box"><input data-api-field="proficiencyBonus" /></Box>
-                <Box title="Luck" className="compact-box"><input data-api-field="luck" /></Box>
+                <div className="compact-row">
+                    <Box title="Passive Perception" className="compact-box"><input data-api-field="passivePerception" /></Box>
+                    <Box title="Proficiency Bonus" className="compact-box"><input data-api-field="proficiencyBonus" /></Box>
+                </div>
             </aside>
 
             <section className="center-column">
-                <Box title="Armor Class" className="vital-box"><input data-api-field="armorClass" /></Box>
-                <Box title="Initiative" className="vital-box"><input data-api-field="initiative" /></Box>
-                <Box title="Speed" className="vital-box"><input data-api-field="speed" /></Box>
+                <div className="combat-summary">
+                    <Box title="Conditions" className="combat-box"><textarea data-api-field="conditions" /></Box>
+                    <Box title="Armor Class" className="vital-box combat-box"><input data-api-field="armorClass" /></Box>
+                    <Box title="Boons" className="combat-box"><textarea data-api-field="boons" /></Box>
+                </div>
+                <div className="movement-summary">
+                    <Box title="Initiative" className="vital-box"><input data-api-field="initiative" /></Box>
+                    <Box title="Speed" className="vital-box"><input data-api-field="speed" /></Box>
+                </div>
                 <Box title="Hit Points" className="hit-box">
                     <div className="hit-point-fields">
                         <label>Current<input data-api-field="currentHitPoints" /></label>
@@ -151,18 +158,39 @@ export function Player({ editable = false }) {
                         <input aria-label={`Attack ${item} damage`} data-api-field={`attack${item}Damage`} />
                     </div>)}
                 </Box>
-                <Box title="Equipment & Valuables" className="large-box">
-                    <textarea aria-label="Equipment and valuables" data-api-field="equipmentAndValuables" />
+                <Box title="Class Abilities & Feature Tracker" className="feature-tracker-box">
+                    <div className="feature-tracker-fields">
+                        {[1, 2, 3, 4, 5].map((item) => <div className="feature-tracker-row" key={item}>
+                            <input aria-label={`Feature ${item}`} data-api-field={`feature${item}`} />
+                            <div className="feature-tracker-markers">
+                                {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((marker) =>
+                                    <input type="checkbox" aria-label={`Feature ${item} use ${marker}`} key={marker} data-api-field={`feature${item}Used${marker}`} />
+                                )}
+                            </div>
+                        </div>)}
+                    </div>
                 </Box>
+                <Box title="Features & Traits" className="large-box features-traits-box"><textarea data-api-field="featuresAndTraits" /></Box>
             </section>
 
             <aside className="details-column">
+                <Box className="luck-box">
+                    <label className="luck-check">
+                        <span>Luck</span>
+                        <input type="checkbox" data-api-field="luck" />
+                    </label>
+                </Box>
                 <Box title="Personality Traits" className="large-box"><textarea data-api-field="personalityTraits" /></Box>
                 <Box title="Ideals" className="large-box"><textarea data-api-field="ideals" /></Box>
                 <Box title="Bonds" className="large-box"><textarea data-api-field="bonds" /></Box>
                 <Box title="Flaws" className="large-box"><textarea data-api-field="flaws" /></Box>
                 <Box title="Proficiencies & Languages" className="large-box"><textarea data-api-field="proficienciesAndLanguages" /></Box>
-                <Box title="Features & Traits" className="large-box"><textarea data-api-field="featuresAndTraits" /></Box>
+                <Box title="Equipment & Valuables" className="large-box">
+                    <textarea aria-label="Equipment and valuables" data-api-field="equipmentAndValuables" />
+                </Box>
+                <Box title="Septims" className="septims-box">
+                    <input aria-label="Septims" data-api-field="septims" />
+                </Box>
             </aside>
         </div>
 

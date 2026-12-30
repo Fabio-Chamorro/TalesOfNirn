@@ -55,6 +55,45 @@
     gap: 12px;
 }
 
+.luck-check {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.luck-check input {
+    width: 28px;
+    height: 28px;
+    margin: 0;
+    display: inline-block;
+    flex: 0 0 28px;
+    appearance: none;
+    -webkit-appearance: none;
+    border: 3px solid #17120d !important;
+    border-radius: 50%;
+    background-color: transparent !important;
+    opacity: 1;
+}
+
+.luck-check input:checked {
+    background: #17120d !important;
+    box-shadow: inset 0 0 0 3px #f6efde;
+}
+
+.luck-box {
+    display: flex;
+    min-height: 54px;
+    align-items: flex-end;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: 18px 10px 8px;
+    text-align: center;
+}
+
 .sheet-row {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -82,9 +121,14 @@
     color: #17120d;
     background: transparent;
     border: 0;
-    border-bottom: 1px solid #17120d;
+    border-bottom: 0;
     outline: none;
     font: inherit;
+}
+
+.sheet-field input {
+    border: 0;
+    border-bottom: 1px solid #17120d;
 }
 
 .sheet-grid {
@@ -116,7 +160,7 @@
     overflow: hidden;
     border: 3px solid #17120d;
     border-radius: 8px;
-    background: #f3efe7;
+    background: #f6efde;
 }
 
 .ability-name {
@@ -155,7 +199,7 @@
     width: 58px !important;
     height: 24px;
     border: 3px solid #17120d !important;
-    background-color: #f3efe7 !important;
+    background-color: #f6efde !important;
     background-image: none;
     box-shadow: 0 0 0 2px #f3efe7;
     text-align: center;
@@ -224,6 +268,16 @@
     text-align: center;
 }
 
+.compact-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.compact-row .sheet-box {
+    margin-bottom: 12px;
+}
+
 .compact-box input {
     max-width: 80px;
     text-align: center;
@@ -250,9 +304,116 @@
 .center-column .hit-box,
 .center-column .death-row,
 .center-column .attacks-box,
-.center-column .large-box {
+.center-column .large-box,
+.center-column .combat-summary,
+.center-column .movement-summary,
+.center-column .feature-tracker-box {
     grid-column: 1 / -1;
 }
+
+.feature-tracker-fields {
+    display: grid;
+    gap: 6px;
+}
+
+.feature-tracker-row {
+    display: grid;
+    grid-template-columns: 170px 1fr;
+    align-items: center;
+    gap: 12px;
+    min-height: 26px;
+}
+
+.feature-tracker-row > input:first-child {
+    width: 100%;
+    height: 24px;
+    box-sizing: border-box;
+    margin: 0;
+    border-bottom: 1px solid #17120d;
+}
+
+.feature-tracker-markers {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    align-items: center;
+    gap: 5px;
+}
+
+.feature-tracker-markers input {
+    display: block;
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    appearance: none;
+    -webkit-appearance: none;
+    border: 2px solid #17120d;
+    border-radius: 50%;
+    background: transparent;
+}
+
+.feature-tracker-markers input:checked {
+    background: #17120d;
+    box-shadow: inset 0 0 0 2px #f6efde;
+}
+
+.septims-box {
+    min-height: 54px;
+    text-align: center;
+}
+
+.septims-box input {
+    height: 28px;
+    text-align: center;
+}
+
+.details-column > .large-box:nth-last-of-type(2) {
+    min-height: 210px;
+}
+
+.details-column > .large-box:nth-last-of-type(2) textarea {
+    min-height: 210px;
+}
+
+.combat-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.movement-summary {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.combat-summary .sheet-box,
+.movement-summary .sheet-box {
+    margin: 0;
+}
+
+.combat-summary .sheet-box:not(:last-child) {
+    border-right: 2px solid #17120d;
+}
+
+.combat-summary textarea {
+    min-height: 58px;
+    resize: none;
+    border: 0;
+}
+
+.combat-summary .combat-box {
+    min-height: 82px;
+}
+
+.movement-summary .sheet-box {
+    min-height: 70px;
+}
+
+.movement-summary .sheet-box:not(:last-child) {
+    border-right: 2px solid #17120d;
+}
+
+
 
 .hit-box input {
     height: 50px;
@@ -266,11 +427,17 @@
     gap: 12px;
 }
 
+.hit-point-fields label:not(:last-child) {
+    border-right: 2px solid #17120d;
+    padding-right: 12px;
+}
+
 .hit-point-fields label {
     display: flex;
     flex-direction: column;
     font-size: 11px;
     font-weight: bold;
+    text-align: center;
     text-transform: uppercase;
 }
 
@@ -405,10 +572,30 @@
     margin-top: 8px;
 }
 
+.attack-row input {
+    border: 1px solid #17120d;
+}
+
 .large-box textarea {
     min-height: 120px;
     resize: vertical;
-    border: 1px solid #3d3026;
+    border: 0;
+}
+
+.details-column .large-box textarea,
+.center-column > .large-box textarea {
+    min-height: 120px;
+}
+
+.features-traits-box textarea {
+    min-height: 290px;
+    flex: 1;
+}
+
+.features-traits-box {
+    display: flex;
+    min-height: 290px;
+    flex-direction: column;
 }
 
 .sheet-save {
