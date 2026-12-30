@@ -87,12 +87,17 @@ export function Player({ editable = false }) {
                 {abilityScores.map(([name, ability, ...skills]) =>
                     <Box key={name} className="ability-box">
                         <div className="ability-name">{name}</div>
-                        <input className="ability-score" aria-label={`${name} score`} data-api-field={`${name}Score`} />
-                        <input className="ability-modifier" aria-label={`${name} modifier`} data-api-field={`${name}Modifier`} />
-                        <label className="save-line"><input type="checkbox" data-api-field={`${name}SavingThrow`} /> Saving Throw</label>
-                        {skills.map((skill) => <label className="skill-line" key={skill}>
-                            <input type="checkbox" data-api-field={`${name}${skill}`} /> <span>{skill}</span>
-                        </label>)}
+                        <div className="ability-values">
+                            <input id="ability-modifier" className="ability-score" aria-label={`${name} score`} data-api-field={`${name}Score`} />
+                            <input id="ability-score" className="ability-modifier" aria-label={`${name} modifier`} data-api-field={`${name}Modifier`} />
+                        </div>
+                        <div className="ability-options">
+                            <label className="save-line"><input type="checkbox" data-api-field={`${name}SavingThrow`} /> Saving Throw</label>
+                            {skills.map((skill) => <label className="skill-line" key={skill}>
+                                <input type="checkbox" data-api-field={`${name}${skill}`} /> <span>{skill}</span>
+                                <input type="text" className="skill-value" aria-label={`${skill} value`} data-api-field={`${name}${skill}Value`} />
+                            </label>)}
+                        </div>
                     </Box>
                 )}
                 <Box title="Passive Perception" className="compact-box"><input data-api-field="passivePerception" /></Box>
@@ -104,13 +109,38 @@ export function Player({ editable = false }) {
                 <Box title="Armor Class" className="vital-box"><input data-api-field="armorClass" /></Box>
                 <Box title="Initiative" className="vital-box"><input data-api-field="initiative" /></Box>
                 <Box title="Speed" className="vital-box"><input data-api-field="speed" /></Box>
-                <Box title="Current Hit Points" className="hit-box"><input data-api-field="currentHitPoints" /></Box>
-                <Box title="Temporary Hit Points" className="hit-box"><input data-api-field="temporaryHitPoints" /></Box>
+                <Box title="Hit Points" className="hit-box">
+                    <div className="hit-point-fields">
+                        <label>Current<input data-api-field="currentHitPoints" /></label>
+                        <label>Maximum<input data-api-field="maximumHitPoints" /></label>
+                        <label>Temporary<input data-api-field="temporaryHitPoints" /></label>
+                    </div>
+                </Box>
                 <div className="death-row">
-                    <Box title="Hit Dice"><input data-api-field="hitDice" /></Box>
+                    <Box title="Magicka" className="magicka-box">
+                        <div className="magicka-fields">
+                            <label>Current<input data-api-field="currentMagicka" /></label>
+                            <label>Maximum<input data-api-field="maximumMagicka" /></label>
+                            <label>Regen<input data-api-field="magickaRegen" /></label>
+                        </div>
+                    </Box>
                     <Box title="Death Saves">
-                        <div>Successes <input type="checkbox" /><input type="checkbox" /><input type="checkbox" /></div>
-                        <div>Failures <input type="checkbox" /><input type="checkbox" /><input type="checkbox" /></div>
+                        <div className="death-save-row">
+                            <span>Successes</span>
+                            <div className="death-save-markers success-markers">
+                                <input type="checkbox" aria-label="Success 1" />
+                                <input type="checkbox" aria-label="Success 2" />
+                                <input type="checkbox" aria-label="Success 3" />
+                            </div>
+                        </div>
+                        <div className="death-save-row">
+                            <span>Failures</span>
+                            <div className="death-save-markers failure-markers">
+                                <input type="checkbox" aria-label="Failure 1" />
+                                <input type="checkbox" aria-label="Failure 2" />
+                                <input type="checkbox" aria-label="Failure 3" />
+                            </div>
+                        </div>
                     </Box>
                 </div>
                 <Box title="Attacks & Spellcasting" className="attacks-box">
