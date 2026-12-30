@@ -72,12 +72,11 @@ export function Player({ editable = false }) {
                     <Field label="Character Name" data-api-field="characterName" />
                     <Field label="Class & Level" data-api-field="classLevel" />
                     <Field label="Background" data-api-field="background" />
-                    <Field label="Player Name" data-api-field="playerName" />
                 </div>
                 <div className="sheet-row">
                     <Field label="Race" data-api-field="race" />
                     <Field label="Alignment" data-api-field="alignment" />
-                    <Field label="Experience Points" data-api-field="experiencePoints" />
+                    <Field label="Player Name" data-api-field="playerName" />
                 </div>
             </div>
         </header>
