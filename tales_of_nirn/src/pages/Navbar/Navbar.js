@@ -13,10 +13,6 @@ export function Navbar() {
                     <Link to="/player-edit/S'holato">Character Sheet Editor</Link>
                     <a href="https://wiki.uestrpg.com/index.php/Main_Page">Wiki</a>
                 </div>
-                <form className="wiki-search" role="search">
-                    <input type="search" aria-label="Search wiki" placeholder="Search UESTRPG Wiki" />
-                    <button type="submit" aria-label="Search">Q</button>
-                </form>
             </nav>
         </header>
         <main className="page-content">

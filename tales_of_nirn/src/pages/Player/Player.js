@@ -11,10 +11,24 @@ const abilityScores = [
     ["Personality", "Personality", "Deception", "Intimidation", "Performance", "Persuasion"]
 ];
 
+function races() {
+    return [ "High Elf", "Argonian", "Wood Elf", "Breton", "Dark Elf", "Imperial", "Khajiit", "Nord", "Orc", "Redguard"]
+}
+
 function Field({ label, className = "", ...props }) {
     return <label className={`sheet-field ${className}`}>
         <span>{label}</span>
         <input {...props} />
+    </label>;
+}
+
+function SelectField({ label, options, className = "", ...props }) {
+    return <label className={`sheet-field ${className}`}>
+        <span>{label}</span>
+        <select {...props}>
+            <option value="">Select race</option>
+            {options.map((option) => <option key={option} value={option}>{option}</option>)}
+        </select>
     </label>;
 }
 
@@ -74,7 +88,11 @@ export function Player({ editable = false }) {
                     <Field label="Background" data-api-field="background" />
                 </div>
                 <div className="sheet-row">
-                    <Field label="Race" data-api-field="race" />
+                    <SelectField
+                        label="Race"
+                        data-api-field="race"
+                        options={{races}}
+                    />
                     <Field label="Alignment" data-api-field="alignment" />
                     <Field label="Player Name" data-api-field="playerName" />
                 </div>

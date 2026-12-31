@@ -126,9 +126,25 @@
     font: inherit;
 }
 
-.sheet-field input {
+.sheet-field input,
+.sheet-field select {
     border: 0;
     border-bottom: 1px solid #17120d;
+}
+
+.sheet-field select {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 18px;
+    padding: 0 18px 0 0;
+    color: #17120d;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid #17120d;
+    border-radius: 0;
+    outline: none;
+    font: inherit;
+    cursor: pointer;
 }
 
 .sheet-grid {
