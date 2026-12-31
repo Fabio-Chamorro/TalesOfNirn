@@ -6,7 +6,7 @@ export default {
       const normalized_name = url.searchParams.get("id");
     }
 
-    if (url.password === "/api/races" && request.method === "GET") {
+    if (url.pathname === "/api/races" && request.method === "GET") {
       const { results } = json(await env.DB.prepare("SELECT * FROM race").all())
       return Response(JSON.stringify(results))
     }
