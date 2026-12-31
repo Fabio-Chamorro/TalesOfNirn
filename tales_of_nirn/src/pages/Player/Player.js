@@ -11,9 +11,18 @@ const abilityScores = [
     ["Personality", "Personality", "Deception", "Intimidation", "Performance", "Persuasion"]
 ];
 
-function races() {
-    return [ "High Elf", "Argonian", "Wood Elf", "Breton", "Dark Elf", "Imperial", "Khajiit", "Nord", "Orc", "Redguard"]
-}
+const races = [
+    "High Elf",
+    "Argonian",
+    "Wood Elf",
+    "Breton",
+    "Dark Elf",
+    "Imperial",
+    "Khajiit",
+    "Nord",
+    "Orc",
+    "Redguard"
+];
 
 function Field({ label, className = "", ...props }) {
     return <label className={`sheet-field ${className}`}>
@@ -40,14 +49,15 @@ function Box({ title, className = "", children }) {
 }
 
 export function Player({ editable = false }) {
-    const { name: charName } = useParams();
+    const { charName } = useParams();
+    let { normName } = "";
+    normName = charName?.toLowerCase().replace(/[^a-z0-9]/gi, '');
     const formRef = useRef(null);
 
     useEffect(() => {
         const controller = new AbortController();
-        const endpoint = process.env.REACT_APP_CHARACTER_API_URL || "/api/characters";
 
-        fetch(`${endpoint}?name=${encodeURIComponent(charName || "")}`, { signal: controller.signal })
+        fetch(`/api/characters?name=${encodeURIComponent(normName || "")}`, { signal: controller.signal })
             .then((response) => {
                 if (!response.ok) throw new Error(`Character API request failed: ${response.status}`);
                 return response.json();
@@ -91,7 +101,7 @@ export function Player({ editable = false }) {
                     <SelectField
                         label="Race"
                         data-api-field="race"
-                        options={{races}}
+                        options={races}
                     />
                     <Field label="Alignment" data-api-field="alignment" />
                     <Field label="Player Name" data-api-field="playerName" />
