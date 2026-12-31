@@ -11,7 +11,7 @@
   },
 
     "d1_databases": [
-    { "binding": "DB", "database_name": "uma-search-db" }
+    { "binding": "DB", "database_name": "tales-of-nirn-db", "database_id": "cae36682-6b2b-40e1-bc2d-273f64c97c8c" }
   ]
 
 }
