@@ -74,7 +74,7 @@ export function Player({ editable = false }) {
                 if (error.name !== "AbortError") console.error(error);
             });
 */
-    });
+    },[]);
 
     return <form ref={formRef} className={`character-sheet ${editable ? "sheet-editable" : "sheet-read-only"}`} onSubmit={(event) => event.preventDefault()}>
         <fieldset disabled={!editable}>
