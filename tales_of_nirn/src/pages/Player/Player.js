@@ -49,13 +49,12 @@ function Box({ title, className = "", children }) {
 }
 
 export function Player({ editable = false }) {
-    const { charName } = useParams();
-    const normName = charName?.toLowerCase().replace(/[^a-z0-9]/gi, '');
+    const charName = useParams();
+    const normName = charName.name?.toLowerCase().replace(/[^a-z0-9]/gi, '');
     const formRef = useRef(null);
 
     useEffect(() => {
         //const controller = new AbortController();
-
         fetch(`/api/character?name=${encodeURIComponent(normName || "")}`)
         .then(response => response.json())
         .then(data => console.log(data))
