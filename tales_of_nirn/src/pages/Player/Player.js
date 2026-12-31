@@ -53,10 +53,10 @@ export function Player({ editable = false }) {
     const normName = charName?.toLowerCase().replace(/[^a-z0-9]/gi, '');
     const formRef = useRef(null);
 
-    const [characterName, setCharacterName ] = useState();
+    //const [characterName, setCharacterName ] = useState();
 
     useEffect(() => {
-        const controller = new AbortController();
+        //const controller = new AbortController();
 
         fetch(`/api/character?name=${encodeURIComponent(normName || "")}`)
         .then(response => response.json())
