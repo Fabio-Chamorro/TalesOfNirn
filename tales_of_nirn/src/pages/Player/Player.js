@@ -1,5 +1,5 @@
 import "./Player.css";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useParams } from "react-router-dom";
 
 const abilityScores = [
@@ -50,8 +50,8 @@ function Box({ title, className = "", children }) {
 
 export function Player({ editable = false }) {
     const { charName } = useParams();
-    let { normName } = "";
-    normName = charName?.toLowerCase().replace(/[^a-z0-9]/gi, '');
+    const [normName, setNormName] = useState();
+    setNormName(charName?.toLowerCase().replace(/[^a-z0-9]/gi, ''));
     const formRef = useRef(null);
 
     useEffect(() => {
