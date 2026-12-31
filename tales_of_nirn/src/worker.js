@@ -5,7 +5,7 @@ export default {
     if (url.pathname === "/api/character" && request.method === "GET") {
       const normalized_name = url.searchParams.get("name");
       const result = await env.DB.prepare("SELECT * FROM characters where normalized_name = ?").bind(normalized_name).first();
-      return Response.json(result);
+      return Response.json({response:"ok", data:result}, {status: 201});
     }
 
     if (url.pathname === "/api/races" && request.method === "GET") {

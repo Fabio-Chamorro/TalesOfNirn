@@ -1,5 +1,5 @@
 import "./Player.css";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useParams } from "react-router-dom";
 
 const abilityScores = [
@@ -53,37 +53,25 @@ export function Player({ editable = false }) {
     const normName = charName?.toLowerCase().replace(/[^a-z0-9]/gi, '');
     const formRef = useRef(null);
 
+    const [characterName, setCharacterName ] = useState();
+
     useEffect(() => {
         const controller = new AbortController();
 
-        fetch(`/api/character?name=${encodeURIComponent(normName || "")}`, { signal: controller.signal })
+        fetch(`/api/character?name=${encodeURIComponent(normName || "")}`)
+        .then(response => response.json())
+        .then(data => console.log(data))
+        .catch(console.error);
+        /*
             .then((response) => {
                 if (!response.ok) throw new Error(`Character API request failed: ${response.status}`);
+                console.log(JSON.parse(response))
                 return response.json();
-            })
-            .then((payload) => {
-                const character = payload.character || payload.data || payload;
-                const normalized = Object.fromEntries(
-                    Object.entries(character).map(([key, value]) => [
-                        key.toLowerCase().replace(/[^a-z0-9]/g, ""),
-                        value
-                    ])
-                );
-
-                formRef.current?.querySelectorAll("[data-api-field]").forEach((field) => {
-                    const key = field.dataset.apiField.toLowerCase().replace(/[^a-z0-9]/g, "");
-                    const value = normalized[key];
-                    if (value === undefined || value === null) return;
-
-                    if (field.type === "checkbox") field.checked = Boolean(value);
-                    else field.value = value;
-                });
             })
             .catch((error) => {
                 if (error.name !== "AbortError") console.error(error);
             });
-
-        return () => controller.abort();
+*/
     });
 
     return <form ref={formRef} className={`character-sheet ${editable ? "sheet-editable" : "sheet-read-only"}`} onSubmit={(event) => event.preventDefault()}>
@@ -93,8 +81,8 @@ export function Player({ editable = false }) {
             <div className="sheet-identity">
                 <div className="sheet-row">
                     <Field label="Character Name" data-api-field="characterName" />
-                    <Field label="Class & Level" data-api-field="classLevel" />
-                    <Field label="Background" data-api-field="background" />
+                    <Field label="Class & Level" />
+                    <Field label="Background" />
                 </div>
                 <div className="sheet-row">
                     <SelectField
