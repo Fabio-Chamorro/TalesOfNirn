@@ -1,5 +1,5 @@
 import "./Player.css";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { useParams } from "react-router-dom";
 
 const abilityScores = [
@@ -52,10 +52,6 @@ export function Player({ editable = false }) {
     const { charName } = useParams();
     const normName = charName?.toLowerCase().replace(/[^a-z0-9]/gi, '');
     const formRef = useRef(null);
-
-    const [characterName, setCharacterName ] = useState();
-    setCharacterName("name");
-    setCharacterName(characterName);
 
     useEffect(() => {
         //const controller = new AbortController();
