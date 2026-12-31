@@ -1,5 +1,5 @@
 import "./Player.css";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { useParams } from "react-router-dom";
 
 const abilityScores = [
@@ -50,8 +50,7 @@ function Box({ title, className = "", children }) {
 
 export function Player({ editable = false }) {
     const { charName } = useParams();
-    const [normName, setNormName] = useState();
-    setNormName(charName?.toLowerCase().replace(/[^a-z0-9]/gi, ''));
+    const normName = charName?.toLowerCase().replace(/[^a-z0-9]/gi, '');
     const formRef = useRef(null);
 
     useEffect(() => {
@@ -85,7 +84,7 @@ export function Player({ editable = false }) {
             });
 
         return () => controller.abort();
-    }, [charName]);
+    });
 
     return <form ref={formRef} className={`character-sheet ${editable ? "sheet-editable" : "sheet-read-only"}`} onSubmit={(event) => event.preventDefault()}>
         <fieldset disabled={!editable}>
