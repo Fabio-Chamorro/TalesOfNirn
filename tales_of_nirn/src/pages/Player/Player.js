@@ -53,7 +53,9 @@ export function Player({ editable = false }) {
     const normName = charName?.toLowerCase().replace(/[^a-z0-9]/gi, '');
     const formRef = useRef(null);
 
-    //const [characterName, setCharacterName ] = useState();
+    const [characterName, setCharacterName ] = useState();
+    setCharacterName("name");
+    setCharacterName(characterName);
 
     useEffect(() => {
         //const controller = new AbortController();
