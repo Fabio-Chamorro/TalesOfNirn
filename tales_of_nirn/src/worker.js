@@ -1,14 +1,16 @@
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-
-    if (url.pathname === "/api/player" && request.method === "GET") {
-      const normalized_name = url.searchParams.get("id");
+    
+    if (url.pathname === "/api/character" && request.method === "GET") {
+      const normalized_name = url.searchParams.get("name");
+      const result = await env.DB.prepare("SELECT * FROM characters where normalized_name = ?").bind(normalized_name).first();
+      return Response.json(result);
     }
 
     if (url.pathname === "/api/races" && request.method === "GET") {
-      const { results } = json(await env.DB.prepare("SELECT * FROM race").all())
-      return Response(JSON.stringify(results))
+      const { results } = await env.DB.prepare("SELECT * FROM race").all();
+      return Response.json(results);
     }
 
     if (url.pathname.startsWith("/api/")) {

@@ -56,7 +56,7 @@ export function Player({ editable = false }) {
     useEffect(() => {
         const controller = new AbortController();
 
-        fetch(`/api/characters?name=${encodeURIComponent(normName || "")}`, { signal: controller.signal })
+        fetch(`/api/character?name=${encodeURIComponent(normName || "")}`, { signal: controller.signal })
             .then((response) => {
                 if (!response.ok) throw new Error(`Character API request failed: ${response.status}`);
                 return response.json();
